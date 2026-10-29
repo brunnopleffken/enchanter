@@ -4,6 +4,9 @@ Enchanter is a lightweight vanilla JS form wizard plugin for Bootstrap 5 — wit
 
 ![Screenshot 2022-12-02 at 10-41-46 Enchanter](https://user-images.githubusercontent.com/3427344/205306100-7f3c0212-ff7e-495b-9824-01626d69bc69.png)
 
+> [!NOTE]
+> This project is still active! The low frequency of updates is because the plugin is extremely stable, and I want to keep it lightweight. Packing it with useless features is not a sign of progress.
+
 ## Quick Start
 
 ### 1. Installation
@@ -94,7 +97,7 @@ Validate form data before moving to the next step using the `onNext` callback:
 const wizard = new Enchanter('registration', {}, {
   onNext: () => {
     // Perform validation here
-    if (!formIsValid()) {
+    if (!someValidationMethod()) {
       return false; // Stay on current step
     }
     return true; // Proceed to next step
@@ -104,7 +107,8 @@ const wizard = new Enchanter('registration', {}, {
 
 **Example with jQuery Validation Plugin:**
 
-> ⚠️ This example requires [jQuery](https://jquery.com/) and [jQuery Validation](https://jqueryvalidation.org/) plugin to be installed.
+> [!WARNING]
+> This example requires [jQuery](https://www.npmjs.com/package/jquery) and [jQuery Validation](https://www.npmjs.com/package/jquery-validation) plugin to be installed. I am currently working on a native solution for validating form fields.
 
 ```js
 const wizard = new Enchanter('registration', {}, {
@@ -127,22 +131,41 @@ const wizard = new Enchanter('registration', {
 });
 ```
 
-Use this if you want to:
-- Enforce sequential step navigation
-- Implement a custom progress bar
-- Create a custom title display
+Use this if you want to enforce sequential step navigation, implement a custom progress bar or create a custom title display.
+
+### Other callbacks
+
+Besides `onNext`, Enchanter provides several other callbacks to hook into the form wizard's lifecycle:
+
+- `onPrevious`: Called when the "Previous" button is clicked.
+- `onFinish`: Called when the "Finish" button is clicked.
+- `onStepChange`: Called whenever the active step changes.
+
+Example:
+
+```js
+const wizard = new Enchanter('registration', {}, {
+  onPrevious: () => {
+    console.log('Going to the previous step');
+  },
+  onFinish: () => {
+    console.log('Form finished');
+  },
+  onStepChange: (currentStep) => {
+    console.log('Current step:', currentStep);
+  }
+});
+```
 
 ## Project status
 
-Enchanter is **battle-tested and production-ready**. It has been actively used in production **since 2021** across mission-critical applications:
+Enchanter is **battle-tested and ready for production** environments. It has been actively used in production **since 2021** across mission-critical applications by thousands of users every day. This library was developed by me for Sinaxys. Its code was subsequently extracted and made open source for broader use by everyone.
 
 - **[Sinaxys](https://sinaxys.com)** — A healthcare platform handling sensitive data and medical workflows;
 - **[ContaExpert](https://www.contaexpert.com.br)** — An accounting software managing financial records, employees and payrolls for thousands of businesses.
 
-The codebase is stable, well-maintained and trusted by companies processing real, mission-critical business data every single day.
+Are you using Enchanter in production? Let me know!
 
 ## Contributing
 
 Found a bug? Have a suggestion? I'd love to hear from you! Feel free to open an issue or contribute to the project.
-
-Are you using Enchanter? Let me know on GitHub!
