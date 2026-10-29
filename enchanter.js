@@ -21,7 +21,8 @@ class Enchanter {
         this.callbacks = {
             onNext: null,
             onPrevious: null,
-            onFinish: null
+            onFinish: null,
+            onStepChange: null
         };
 
         Object.assign(this.options, options);
@@ -55,6 +56,7 @@ class Enchanter {
         this.tabCurrentIndex = this.tabNextIndex;
         this.tabPreviousIndex = this.previousIndex();
         this.tabNextIndex = this.nextIndex();
+        this.callbacks.onStepChange?.(this.tabCurrentIndex);
 
         if (this.tabCurrentIndex > 1) {
             this.#elements.previous?.removeAttribute('disabled');
@@ -86,6 +88,7 @@ class Enchanter {
             this.#elements.next?.classList.remove('d-none');
             this.#elements.finish?.classList.add('d-none');
         }
+        this.callbacks.onStepChange?.(this.tabCurrentIndex);
     }
 
     finish() {

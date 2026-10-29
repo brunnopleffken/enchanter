@@ -1,6 +1,6 @@
 {
   "name": "@bpleffken/enchanter",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Native JS form wizard plugin for Bootstrap 5",
   "author": "Brunno Pleffken Hosti <brunno.pleffken@outlook.com> (https://github.com/brunnopleffken)",
   "license": "MIT",
@@ -12,5 +12,14 @@
   "bugs": {
     "url": "https://github.com/brunnopleffken/enchanter/issues"
   },
-  "homepage": "https://github.com/brunnopleffken/enchanter#readme"
+  "homepage": "https://github.com/brunnopleffken/enchanter#readme",
+  "keywords": [
+    "bootstrap",
+    "bootstrap5",
+    "form-wizard",
+    "wizard",
+    "form",
+    "multi-step-form",
+    "step-by-step"
+  ]
 }
